@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Type2Test | Master Your Typing Skills</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#top" aria-label="Type2Test home"><span class="brand-mark">▣</span> Type2Test</a>
+    <nav class="main-nav" aria-label="Main navigation">
+      <a href="#typing-test">Practice</a>
+      <a href="#features">Features</a>
+    </nav>
+    <div class="header-tools">
+      <button id="sound-toggle" class="sound-toggle" type="button" aria-pressed="true" aria-label="Turn sounds off" title="Turn sounds off">
+        <svg class="sound-icon sound-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h4l5 4V6l-5 4H4Zm12.5-1.5a5 5 0 0 1 0 7M18.5 6a9 9 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <svg class="sound-icon sound-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h4l5 4V6l-5 4H4Zm15-1-5 6m0-6 5 6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span class="sound-label">Sound on</span>
+      </button>
+      <div class="best-speed" aria-label="Highest speed">
+      <svg class="trophy-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4Zm0 2H4v2a4 4 0 0 0 4 4m9-6h3v2a4 4 0 0 1-4 4M9 2h6v2H9z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span><small>HIGHEST SPEED</small><strong id="highest-speed">0 WPM</strong></span>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero" aria-labelledby="hero-title">
+      <p class="eyebrow">TEST YOUR TYPING SKILLS</p>
+      <h1 id="hero-title">Type<span>2</span>Test</h1>
+      <p class="hero-copy">Practice typing, sharpen your accuracy, and track your personal best in a focused minimalist workspace.</p>
+      <div class="hero-actions">
+        <a class="hero-button primary" href="#typing-test">Start Typing Now</a>
+        <a class="hero-button secondary" href="#features">Explore Features</a>
+      </div>
+    </section>
+
+    <section id="features" class="features" aria-labelledby="features-title">
+      <div class="section-heading">
+        <h2 id="features-title">Everything you need to type better</h2>
+        <p>Simple tools. Immediate feedback. Visible progress.</p>
+      </div>
+      <div class="feature-grid">
+        <article class="feature-card"><span class="feature-number">01</span><h3>Real-time feedback</h3><p>See every correct and incorrect character as you type.</p></article>
+        <article class="feature-card"><span class="feature-number">02</span><h3>Personal best</h3><p>Your highest WPM is saved locally on this device.</p></article>
+        <article class="feature-card"><span class="feature-number">03</span><h3>Flexible practice</h3><p>Choose your word count and time limit for every session.</p></article>
+      </div>
+    </section>
+
+    <section id="typing-test" class="practice-section" aria-labelledby="practice-title">
+      <div class="practice-heading"><div><p class="eyebrow">FOCUSED PRACTICE</p><h2 id="practice-title">Typing Test</h2></div><span class="practice-note">Your next best score starts here.</span></div>
+      <div class="test-toolbar" aria-label="Typing test settings">
+        <div class="mode-switch" role="group" aria-label="Test mode"><button class="mode-button active" data-mode="time" type="button">◷ Time</button><button class="mode-button" data-mode="words" type="button">≡ Words</button></div>
+        <div id="time-options" class="option-switch" role="group" aria-label="Time limit"><button class="setting-choice" data-time="15" type="button">15s</button><button class="setting-choice" data-time="30" type="button">30s</button><button class="setting-choice active" data-time="60" type="button">60s</button></div>
+        <div id="word-options" class="option-switch" role="group" aria-label="Word count" hidden><button class="setting-choice" data-words="30" type="button">30</button><button class="setting-choice active" data-words="60" type="button">60</button><button class="setting-choice" data-words="100" type="button">100</button></div>
+      </div>
+      <div class="typing-stage" aria-label="Typing text"><p id="quote" class="quote">Loading text...</p></div>
+      <label for="quote-input" class="sr-only">Type the text shown above</label>
+      <textarea id="quote-input" class="typing-input" rows="1" spellcheck="false" autocomplete="off" disabled aria-label="Typing input"></textarea>
+      <div class="test-actions"><button id="start-test" class="action-button primary" type="button">Start Test</button><button id="stop-test" class="action-button danger" type="button" hidden>Stop Test</button><button id="new-test" class="action-button" type="button">New Text</button></div>
+      <div class="test-meta" aria-live="polite"><span><b id="timer">60s</b> remaining</span><span><b id="wpm-live">0</b> WPM</span><span><b id="accuracy-live">100%</b> accuracy</span></div>
+      <section id="result" class="result" aria-live="polite" hidden><div><span>Speed</span><strong id="wpm">0 WPM</strong></div><div><span>Accuracy</span><strong id="accuracy">0%</strong></div><div><span>Mistakes</span><strong id="mistakes">0</strong></div><div><span>Characters</span><strong id="characters">0</strong></div></section>
+      <section class="performance" aria-labelledby="performance-title"><div class="performance-heading"><div><p class="eyebrow">PERSONAL PROGRESS</p><h3 id="performance-title">WPM over time</h3></div><button id="clear-history" class="clear-history" type="button">Clear history</button></div><div class="chart-wrap"><canvas id="wpm-chart" width="900" height="270" aria-label="Line chart showing WPM over completed tests"></canvas><div id="chart-tooltip" class="chart-tooltip" role="status" hidden></div><p id="chart-empty" class="chart-empty">Complete a test to start building your performance history.</p></div></section>
+    </section>
+  </main>
+  <footer class="site-footer">Type2Test — practice a little faster every day.</footer>
+  <script src="script.js"></script>
+</body>
+</html>
