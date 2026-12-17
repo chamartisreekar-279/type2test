@@ -50,13 +50,13 @@ You can also use the **Live Server** extension in VS Code for local development.
 
 ## 📁 Project Structure
 
+```text
 Type2Test/
 │
 ├── index.html      # Application structure
 ├── style.css       # Styling and responsive layout
 ├── script.js       # Typing test logic and functionality
 └── README.md       # Project documentation
-
 
 ## How It Works
 
